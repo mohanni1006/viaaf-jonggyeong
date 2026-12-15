@@ -55,8 +55,8 @@
     </div>
     <div class="rsv-row">
       <div class="rsv-group">
-        <label class="rsv-label" for="rsvDate">방문 희망일</label>
-        <input class="rsv-input" id="rsvDate" name="visitDate" type="date"/>
+        <label class="rsv-label" for="rsvDate">방문 희망일<span class="req">*</span></label>
+        <input class="rsv-input" id="rsvDate" name="visitDate" type="date" required/>
       </div>
       <div class="rsv-group">
         <label class="rsv-label" for="rsvTime">방문 희망 시간</label>
@@ -100,15 +100,15 @@
   <div class="rsv-success" id="rsvSuccessBox">
     <div class="rsv-success-icon">✓</div>
     <h4>방문예약이 접수되었습니다</h4>
-    <p>특별지원팀 <strong>종 경 팀장</strong>이 확인 후<br/>빠르게 연락드리겠습니다.</p>
+    <p>특별지원팀 <strong>종 경 실장</strong>이 확인 후<br/>빠르게 연락드리겠습니다.</p>
     <div class="rsv-summary" id="rsvSummary"></div>
     <a class="cta" href="https://open.kakao.com/o/snnM7f1i" target="_blank" rel="noopener noreferrer">카카오톡으로 바로 대화하기</a>
     <button type="button" class="rsv-reset" id="rsvResetBtn">추가 방문예약 등록</button>
   </div>
-</div><div class="qr"><a href="https://open.kakao.com/o/snnM7f1i" target="_blank" rel="noopener noreferrer" style="display:block"><img alt="종 경 팀장 카카오톡 상담 QR" src="images/22_kakao_qr.png"/></a><p>카카오톡 1:1 상담 QR</p></div><p class="advisor">가격 · 금융 · 계약조건<br/><strong>특별지원팀 팀장 종 경</strong></p><a class="phone" href="tel:01033058820">전화로 방문예약 · 010-3305-8820</a><small>혜택은 사전 예약 방문 고객 대상이며, 제공 조건 및 재고에 따라 달라질 수 있습니다.</small></section></main><nav><a href="tel:01033058820">전화 상담</a><a href="https://open.kakao.com/o/snnM7f1i" target="_blank" rel="noopener noreferrer">채팅 상담</a></nav><script>
+</div><div class="qr"><a href="https://open.kakao.com/o/snnM7f1i" target="_blank" rel="noopener noreferrer" style="display:block"><img alt="종 경 실장 카카오톡 상담 QR" src="images/22_kakao_qr.png"/></a><p>카카오톡 1:1 상담 QR</p></div><p class="advisor">가격 · 금융 · 계약조건<br/><strong>특별지원팀 종 경 실장</strong></p><a class="phone" href="tel:01033058820">전화로 방문예약 · 010-3305-8820</a><small>혜택은 사전 예약 방문 고객 대상이며, 제공 조건 및 재고에 따라 달라질 수 있습니다.</small></section></main><nav><a href="tel:01033058820">전화 상담</a><a href="https://open.kakao.com/o/snnM7f1i" target="_blank" rel="noopener noreferrer">채팅 상담</a></nav><script>
 (function() {
   const WORKER_URL = "https://viaaf-jonggyeong.mohanni1006.workers.dev/";
-  const MANAGER_NAME = "종 경 팀장";
+  const MANAGER_NAME = "종 경 실장";
   const MANAGER_PHONE = "010-3305-8820";
   const MANAGER_PHONE_RAW = "01033058820";
 
@@ -170,7 +170,7 @@
     const name = nameInput.value.trim();
     const phone = phoneInput.value.trim();
     const phoneDigits = phone.replace(/[^0-9]/g, "");
-    const visitDate = dateInput.value || "상담 후 조율";
+    const visitDate = dateInput.value;
     const visitTime = timeInput.value || "상담 후 조율";
     const unitEl = form.querySelector('input[name="unitType"]:checked');
     const unitType = unitEl ? unitEl.value : "전체/상담 후 결정";
@@ -184,6 +184,11 @@
     if (phoneDigits.length < 10) {
       showError("올바른 휴대폰 번호를 입력해 주세요.");
       phoneInput.focus();
+      return;
+    }
+    if (!visitDate) {
+      showError("방문 희망일을 선택해 주세요.");
+      dateInput.focus();
       return;
     }
     if (!agreeInput.checked) {
